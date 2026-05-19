@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Life Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Theme Toggle & Settings -->
+        <header class="app-header">
+            <div class="header-left">
+                <button id="theme-toggle" class="btn btn-icon" title="Toggle Dark/Light Theme">🌙</button>
+            </div>
+            <div class="header-center">
+                <h1 class="app-title">Life Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <button id="settings-btn" class="btn btn-icon" title="Settings">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Settings</h2>
+                    <button id="close-modal" class="btn btn-icon">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-group">
+                        <label for="custom-name">Your Name</label>
+                        <input type="text" id="custom-name" class="setting-input" placeholder="Enter your name">
+                    </div>
+                    <div class="setting-group">
+                        <label for="timer-duration">Pomodoro Duration (minutes)</label>
+                        <input type="number" id="timer-duration" class="setting-input" min="1" max="60" value="25">
+                    </div>
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="show-world-time"> Show World Time Zones
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="save-settings" class="btn btn-primary">Save Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Greeting Section -->
+        <section class="greeting-section">
+            <div class="greeting-content">
+                <h1 id="greeting-text">Good Morning</h1>
+                <div id="time-date" class="time-date">
+                    <p id="current-time">12:00 PM</p>
+                    <p id="current-date">Monday, January 1, 2024</p>
+                </div>
+            </div>
+            <!-- World Time Zones -->
+            <div id="world-time" class="world-time hidden">
+                <div id="time-zones" class="time-zones-grid">
+                    <!-- Time zones will be added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Focus Timer Section -->
+            <section class="timer-section card">
+                <h2>Focus Timer</h2>
+                <div class="timer-display">
+                    <div id="timer-minutes">25</div>
+                    <span>:</span>
+                    <div id="timer-seconds">00</div>
+                </div>
+                <div class="timer-buttons">
+                    <button id="timer-start" class="btn btn-primary">Start</button>
+                    <button id="timer-stop" class="btn btn-secondary">Stop</button>
+                    <button id="timer-reset" class="btn btn-secondary">Reset</button>
+                </div>
+                <p id="timer-status" class="timer-status">Ready</p>
+                
+                <!-- Timer Stats -->
+                <div class="timer-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Sessions Today</span>
+                        <span id="sessions-completed" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Focus Time</span>
+                        <span id="total-focus-time" class="stat-value">0h 0m</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- To-Do List Section -->
+            <section class="todo-section card">
+                <h2>My Tasks</h2>
+                <div class="todo-input-container">
+                    <input
+                        type="text"
+                        id="todo-input"
+                        class="todo-input"
+                        placeholder="Add a new task..."
+                        autocomplete="off"
+                    >
+                    <button id="add-todo-btn" class="btn btn-primary">Add Task</button>
+                </div>
+                <div id="todo-list" class="todo-list">
+                    <!-- Tasks will be added here -->
+                </div>
+            </section>
+
+            <!-- Notes Section -->
+            <section class="notes-section card">
+                <h2>Quick Notes</h2>
+                <textarea
+                    id="notes-textarea"
+                    class="notes-input"
+                    placeholder="Add your notes here... They'll be saved automatically."
+                    rows="6"
+                ></textarea>
+                <p id="notes-autosave" class="autosave-status">Saved</p>
+            </section>
+
+            <!-- Quick Links Section -->
+            <section class="quick-links-section card">
+                <h2>Quick Links</h2>
+                <div class="links-input-container">
+                    <input
+                        type="text"
+                        id="link-name"
+                        class="link-input"
+                        placeholder="Link name"
+                        autocomplete="off"
+                    >
+                    <input
+                        type="url"
+                        id="link-url"
+                        class="link-input"
+                        placeholder="https://example.com"
+                        autocomplete="off"
+                    >
+                    <button id="add-link-btn" class="btn btn-primary">Add Link</button>
+                </div>
+                <div id="links-container" class="links-container">
+                    <!-- Links will be added here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
